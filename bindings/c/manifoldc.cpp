@@ -503,6 +503,18 @@ ManifoldMeshGL64* manifold_meshgl64_w_options(
   return to_c(mesh);
 }
 
+ManifoldMeshGL64* manifold_meshgl64_w_face_id(void* mem, double* vert_props,
+                                              size_t n_verts, size_t n_props,
+                                              uint64_t* tri_verts,
+                                              size_t n_tris, uint64_t* face_id) {
+  auto mesh = new (mem) MeshGL64();
+  mesh->numProp = n_props;
+  mesh->vertProperties = vector_of_array(vert_props, n_verts * n_props);
+  mesh->triVerts = vector_of_array(tri_verts, n_tris * 3);
+  mesh->faceID = vector_of_array(face_id, n_tris);
+  return to_c(mesh);
+}
+
 ManifoldManifold* manifold_smooth(void* mem, ManifoldMeshGL* mesh,
                                   size_t* half_edges, double* smoothness,
                                   size_t n_edges) {

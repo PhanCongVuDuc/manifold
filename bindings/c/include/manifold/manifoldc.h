@@ -73,6 +73,12 @@ ManifoldMeshGL64* manifold_meshgl64_w_options(void* mem, double* vert_props,
                                               uint64_t* tri_verts,
                                               size_t n_tris,
                                               ManifoldMeshGL64Options* options);
+// RevGen: a mesh whose triangles carry face ids (face_id has n_tris entries),
+// so a boolean's result says which input face each triangle came from.
+ManifoldMeshGL64* manifold_meshgl64_w_face_id(void* mem, double* vert_props,
+                                              size_t n_verts, size_t n_props,
+                                              uint64_t* tri_verts,
+                                              size_t n_tris, uint64_t* face_id);
 ManifoldMeshGL64* manifold_get_meshgl64(void* mem, ManifoldManifold* m);
 ManifoldMeshGL64* manifold_get_meshgl64_w_normals(void* mem,
                                                   ManifoldManifold* m,
